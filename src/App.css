@@ -1,0 +1,41 @@
+body {
+  margin-bottom:0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #080d3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  
+}
+
+.registration-container {
+  background-color: #836d6d;
+  border-radius: 12px;
+  padding: 5rem;
+  margin-top: 50px;
+  margin-bottom:1px;
+  max-width: 400px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.registeration-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family:sans-serif;
+  color: #020000;
+}
+
+.MuiTextField-root {
+  margin-bottom: 1rem !important;
+}
+
+.MuiOutlinedInput-root {
+  border-radius: 10px
+}
+
+.home {
+color: green;
+}
