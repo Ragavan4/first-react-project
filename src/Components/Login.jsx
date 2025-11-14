@@ -30,12 +30,19 @@ export default function Login() {
     try {
       const result = await loginUser(formData.email, formData.password);
       console.log("Login success:", result);
- if (result && result.message?.toLowerCase().includes("login successful")) {
-        navigate("/home", { replace: true });
-} else {
-  alert(result.message || "Invalid credentials");
-}
 
+      if (result && result.message?.toLowerCase().includes("login successful")) {
+       
+        localStorage.setItem(
+          "user",
+          JSON.stringify(result.user || { email: formData.email })
+        );
+
+        
+        navigate("/home", { replace: true });
+      } else {
+        alert(result.message || "Invalid credentials");
+      }
     } catch (err) {
       console.error("Login failed:", err);
       alert("Something went wrong. Please try again.");
@@ -50,7 +57,7 @@ export default function Login() {
     <Container maxWidth="xs">
       <Box
         component="form"
-        onSubmit={handleSubmit} 
+        onSubmit={handleSubmit}
         sx={{
           mt: 8,
           p: 4,
@@ -64,10 +71,11 @@ export default function Login() {
         </Typography>
 
         <TextField
-          label="Email"
+          label=  "Email"
           name="email"
           fullWidth
           margin="normal"
+          
           required
           value={formData.email}
           onChange={handleChange}
@@ -76,6 +84,7 @@ export default function Login() {
         <TextField
           label="Password"
           name="password"
+          
           type={showPassword ? "text" : "password"}
           fullWidth
           margin="normal"
@@ -106,7 +115,7 @@ export default function Login() {
         <Typography align="center" sx={{ mt: 2 }}>
           <Link
             to="/registration"
-            style={{ color: "#1976d2", textDecoration: "none" }}
+            style={{ color: "#7e9bbeff", textDecoration: "none" }}
           >
             Registration
           </Link>
